@@ -3,37 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taterz · One-tap baby tracking, coming soon</title>
-<meta name="description" content="Taterz: log feeds, sleep and diapers with one tap, from a lock screen widget or with Siri. Coming soon to the App Store.">
-<meta property="og:title" content="Taterz · Coming soon">
-<meta property="og:description" content="One-tap baby tracking. Log feeds, sleep and diapers from a widget or with Siri.">
-<meta property="og:image" content="https://taterz.app/icon.png">
+<title>Taterz · Baby tracking in one tap, now on the App Store</title>
+<meta name="description" content="Taterz is a baby tracker for iPhone. Log feeds, sleep and diapers with one tap, from a lock screen widget or with Siri, in English or Hebrew. Download it on the App Store.">
+<link rel="canonical" href="https://taterz.app/">
+<meta name="apple-itunes-app" content="app-id=6843720010">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161411" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taterz.app/">
+<meta property="og:site_name" content="Taterz">
+<meta property="og:title" content="Taterz · Baby tracking in one tap">
+<meta property="og:description" content="Log feeds, sleep and diapers with one tap, from a lock screen widget or with Siri. Now on the App Store for iPhone.">
+<meta property="og:image" content="https://taterz.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Taterz potato mascot next to an iPhone showing the Today screen">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="assets/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#f6f3ee;--card:#fffdf8;--text:#231f1a;--mute:#6b645b;--line:#e4ddd0;--green:#9db89a;--deep:#4f7556;--peach:#e8a27f}
-@media (prefers-color-scheme:dark){:root{--bg:#161411;--card:#201d19;--text:#efe9dd;--mute:#a79f92;--line:#3a352d;--deep:#a9c8a6}}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/rubik-latin.woff2) format("woff2")}
+:root{
+  --bg:#f6f3ee;--card:#fffdf8;--sage:#c9d8c5;--text:#231f1a;--mute:#6b645b;--line:#e4ddd0;
+  --green:#9db89a;--deep:#4f7556;--peach:#e8a27f;--peach-soft:#f6dccd;
+  --btn-bg:#231f1a;--btn-fg:#f6f3ee;--frame:#1b1916;--shadow:0 18px 40px -18px rgba(35,31,26,.35);
+  --radius:20px;--wrap:72rem;--focus:#2f6fdb;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161411;--card:#201d19;--sage:#26301f;--text:#efe9dd;--mute:#a79f92;--line:#3a352d;
+  --deep:#a9c8a6;--peach-soft:#3a2a21;--btn-bg:#efe9dd;--btn-fg:#161411;--frame:#3a352d;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.8);--focus:#8ab4ff;
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Rubik",-apple-system,"Segoe UI",Arial,sans-serif;text-align:center}
-main{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
-.mascot{width:min(70vw,280px);height:auto;display:block;margin:0 auto}
-h1{font-size:3rem;line-height:1.1;margin:.5rem 0 .25rem;letter-spacing:-.02em}
-.tag{font-size:1.3rem;margin:0 0 1rem}
-.soon{display:inline-block;background:var(--peach);color:#231f1a;font-weight:600;border-radius:999px;padding:.35rem 1.1rem;margin:.5rem 0 1.5rem}
-ul{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:.75rem;text-align:start}
-li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.1rem}
-li b{color:var(--deep)}
-.mute{color:var(--mute);font-size:.95rem}
-section.old{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:2rem}
-a{color:var(--deep)}
-footer{margin-top:2.5rem;font-size:.9rem;color:var(--mute)}
-footer a{margin:0 .5rem}
-form{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0 .5rem}
-input[type=email]{flex:1 1 14rem;font:inherit;padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text)}
-button{font:inherit;font-weight:600;padding:.7rem 1.4rem;border:0;border-radius:999px;background:var(--deep);color:var(--bg);cursor:pointer}
-.consent{font-size:.85rem;color:var(--mute);margin:.25rem 0 0}
-#signup{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.25rem;margin-top:2rem}
-#signup h2{margin:.2rem 0 .4rem;font-size:1.3rem}
-#signup p{margin:.3rem 0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 "Rubik",-apple-system,"Segoe UI",Arial,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--deep);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--card);padding:.5rem 1rem;border-radius:999px;z-index:20}
+.skip:focus{left:.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:3.5rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.25rem;color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:8px}
+.head-cta{font-weight:600;font-size:.9375rem;text-decoration:none;background:var(--btn-bg);color:var(--btn-fg);padding:.45rem 1rem;border-radius:999px;transition:opacity .2s,transform .2s}
+.js .head-cta.hidden{opacity:0;transform:translateY(-4px);pointer-events:none;visibility:hidden}
+
+/* App Store button (own style, not Apple's badge) */
+.store-btn{display:inline-flex;align-items:center;gap:.75rem;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;border-radius:16px;padding:.7rem 1.35rem .7rem .8rem;min-height:60px;box-shadow:var(--shadow);transition:transform .15s}
+.store-btn:hover{transform:translateY(-2px)}
+.store-btn img{width:40px;height:40px;border-radius:10px}
+.store-btn span{display:flex;flex-direction:column;line-height:1.15;text-align:start}
+.store-btn small{font-size:.8125rem;font-weight:500;opacity:.85}
+.store-btn strong{font-size:1.375rem;font-weight:700;letter-spacing:-.01em}
+
+.pill{display:inline-block;background:var(--peach);color:#231f1a;font-weight:600;font-size:.9375rem;border-radius:999px;padding:.3rem 1rem}
+
+/* hero */
+.hero{padding:1.5rem 0 3rem;text-align:center}
+.hero .wrap{display:grid;gap:2rem;align-items:center}
+.hero-mascot{width:136px;margin:0 auto .25rem}
+h1{font-size:2.625rem;line-height:1.08;letter-spacing:-.025em;margin:.75rem 0 .75rem;font-weight:700}
+.lede{font-size:1.1875rem;color:var(--text);margin:0 auto 1.5rem;max-width:30rem}
+.lede em{font-style:normal;color:var(--mute)}
+.cta-row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:center}
+.fine{font-size:.9375rem;color:var(--mute);margin:.9rem 0 0}
+.android-note{display:none;font-size:1rem;margin:1rem auto 0;max-width:26rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem}
+.is-android .android-note{display:block}
+
+/* QR card: shown only on large screens with a mouse */
+.qr{display:none;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.6rem .9rem .6rem .6rem;text-align:start}
+.qr img{width:96px;height:96px;border-radius:8px;background:#fff}
+.qr p{margin:0;font-size:.9375rem;line-height:1.35;color:var(--mute);max-width:11rem}
+.qr b{color:var(--text);display:block;font-weight:600}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.qr{display:flex}}
+
+/* phone frame */
+.phone{position:relative;width:var(--w,240px);aspect-ratio:1206/2622;border:9px solid var(--frame);border-radius:calc(var(--w,240px)*.16);background:var(--frame);box-shadow:var(--shadow);overflow:hidden;margin:0 auto}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--w,240px)*.13)}
+.hero-art{position:relative;justify-self:center}
+.hero-art .phone{--w:250px}
+.hero-art .blob{position:absolute;inset:10% -14% 2% -14%;background:var(--sage);border-radius:48% 52% 46% 54%/55% 45% 55% 45%;z-index:-1}
+.hero-art .peek{display:none;position:absolute;left:-.5rem;bottom:-1rem;width:118px;filter:drop-shadow(0 8px 12px rgba(35,31,26,.18))}
+
+/* sections */
+section{padding:3.5rem 0}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+h2{font-size:1.875rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 .5rem;font-weight:700;text-wrap:balance}
+h1,.sub,.lede{text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 2rem;max-width:36rem}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+/* gallery: scroll-snap on mobile, row on desktop */
+.gallery{list-style:none;margin:0;padding:.5rem 1.25rem 1.5rem;display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;overscroll-behavior-x:contain}
+.gallery li{scroll-snap-align:start}
+.gallery .phone{--w:220px}
+.gallery figure{margin:0}
+.gallery figcaption{margin-top:1rem;font-size:.9375rem;line-height:1.45;color:var(--mute)}
+.gallery figcaption b{display:block;color:var(--text);font-size:1.0625rem;font-weight:600;margin-bottom:.15rem}
+.swipe{font-size:.875rem;color:var(--mute);text-align:center;margin:0}
+@media (min-width:1000px){
+  .gallery{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;max-width:var(--wrap);margin:0 auto;padding-inline:1.25rem}
+  .gallery .phone{--w:230px}
+  .gallery figcaption{max-width:230px;margin-inline:auto}
+  .swipe{display:none}
+}
+
+/* hands-free cards */
+.duo{display:grid;gap:1rem}
+.big-card{background:var(--sage);border-radius:24px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.big-card:nth-child(2){background:var(--peach-soft)}
+.big-card h3{margin:0 0 .25rem;font-size:1.25rem}
+.big-card p{margin:0}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--bg);display:grid;place-items:center;color:var(--text)}
+.ico svg{width:26px;height:26px}
+
+/* feature grid */
+.grid{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.grid li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.grid h3{margin:0 0 .2rem;font-size:1.0625rem;color:var(--deep)}
+.grid p{margin:0;font-size:1rem}
+
+/* final CTA */
+.final{text-align:center}
+.final img.m{width:150px;margin:0 auto 1rem}
+
+/* android signup */
+.signup{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.75rem 1.25rem;max-width:40rem;margin:0 auto;text-align:center}
+.signup .tag{display:inline-block;background:var(--sage);color:var(--text);font-size:.875rem;font-weight:600;border-radius:999px;padding:.2rem .8rem}
+.signup h2{margin-top:.75rem}
+.consent{font-size:.875rem;color:var(--mute);margin:.5rem 0 0}
+
+footer{padding:2.5rem 0 3rem;font-size:.9375rem;color:var(--mute);text-align:center}
+footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;margin-bottom:1rem}
+footer nav a{padding:.25rem 0}
+.tm{font-size:.8125rem;margin:.25rem 0}
+
+/* desktop */
+@media (min-width:900px){
+  body{font-size:19px}
+  .hero{padding:3rem 0 4.5rem;text-align:start}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;gap:3rem}
+  .hero-mascot{display:none}
+  h1{font-size:4rem}
+  .lede{font-size:1.375rem;margin-inline:0}
+  .cta-row{justify-content:flex-start}
+  .android-note{margin-inline:0}
+  .hero-art .phone{--w:290px}
+  .hero-art .peek{display:block;width:150px;left:-3.5rem;bottom:-1.5rem}
+  h2{font-size:2.375rem}
+  section{padding:5rem 0}
+  .duo{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .big-card{padding:2rem}
+  .grid{grid-template-columns:repeat(4,1fr);gap:1rem}
+  .signup{padding:2.5rem 3rem}
+}
 </style>
 <!-- MailerLite Universal -->
 <script>
@@ -46,29 +178,167 @@ button{font:inherit;font-weight:600;padding:.7rem 1.4rem;border:0;border-radius:
 <!-- End MailerLite Universal -->
 </head>
 <body>
-<main>
-<img class="mascot" src="mascot.svg" alt="A smiling little potato, the Taterz mascot">
-<h1>Taterz</h1>
-<p class="tag">Baby tracking in one tap. Even with one hand free.</p>
-<div class="soon">Coming soon to the App Store</div>
-<ul>
-<li><b>Fast.</b> Log a feed, sleep or diaper with a single tap. No forms.</li>
-<li><b>No need to open the app.</b> Lock screen widgets, or just ask Siri, even while driving.</li>
-<li><b>Always know where you left off.</b> Which side you fed on last, and when baby last slept.</li>
-<li><b>A clear summary.</b> Today and this week at a glance.</li>
-<li><b>English and Hebrew.</b> For iPhone, with Android on the way.</li>
-</ul>
-<div id="signup">
-<h2>Get notified when it's live</h2>
-<p>Leave your email and we'll let you know the moment Taterz is in the App Store, and when new features arrive.</p>
-<div class="ml-embedded" data-form="aWFMov"></div>
-<p class="consent">By signing up you agree to receive emails about Taterz. Unsubscribe any time with one click. We never share your address. See the <a href="privacy.html">privacy policy</a>.</p>
-</div>
-<footer>
-<a href="privacy.html">Privacy</a>
-<a href="support.html">Support</a>
-<a href="mailto:taterzapp@gmail.com">taterzapp@gmail.com</a>
-</footer>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">Taterz</a>
+    <a class="head-cta" id="headCta" href="https://apps.apple.com/app/taterz/id6843720010">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <img class="hero-mascot" src="mascot.svg" alt="" width="136" height="136">
+      <span class="pill">New · Now on the App Store</span>
+      <h1 id="h1">Baby tracking in one tap.</h1>
+      <p class="lede">Even with one hand free <em>(and the other one holding a tiny potato)</em>. Log feeds, sleep and diapers in a second, then get back to the snuggles.</p>
+      <div class="cta-row">
+        <a class="store-btn" id="heroCta" href="https://apps.apple.com/app/taterz/id6843720010">
+          <img src="icon.png" alt="" width="40" height="40">
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <div class="qr">
+          <img src="assets/qr-app-store.svg" alt="QR code linking to Taterz on the App Store" width="96" height="96">
+          <p><b>On your computer?</b>Point your iPhone camera here to get Taterz.</p>
+        </div>
+      </div>
+      <p class="fine">Free to download · For iPhone · English and Hebrew</p>
+      <p class="android-note">On Android? Taterz is iPhone-only for now. <a href="#android">Get told when the Android version arrives.</a></p>
+    </div>
+    <div class="hero-art">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="phone"><img src="assets/shot-today.webp" width="600" height="1305" alt="The Taterz Today screen: awake for 1 hour 12 minutes, last feed on the left side, big Left and Right buttons, a Baby fell asleep button, and Diaper, Bottle and Medicine buttons." fetchpriority="high"></div>
+      <img class="peek" src="mascot.svg" alt="" width="150" height="150">
+    </div>
+  </div>
+</section>
+
+<!-- 2. GALLERY -->
+<section class="alt" aria-labelledby="h-gallery">
+  <div class="wrap center">
+    <h2 id="h-gallery">Built for sleepy thumbs</h2>
+    <p class="sub">Big buttons, no forms, nothing to type. Taterz keeps the score so you don't have to.</p>
+  </div>
+  <ul class="gallery" tabindex="0" aria-label="App screenshots, scroll sideways for more">
+    <li><figure>
+      <div class="phone"><img src="assets/shot-feeding.webp" width="600" height="1305" loading="lazy" alt="A feed in progress on the left breast, timer at 7 minutes 28 seconds, with the previous feed shown as right side, 11 minutes."></div>
+      <figcaption><b>Left or right? Taterz remembers.</b>Start a feed with one tap and see which side came last.</figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="phone"><img src="assets/shot-night.webp" width="600" height="1305" loading="lazy" alt="The Today screen at night in dark colors: awake for 45 minutes, last feed on the left, big Left, Right and Baby fell asleep buttons."></div>
+      <figcaption><b>Big buttons for 3 a.m.</b>Log a feed, a nap or a diaper while you're half asleep.</figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="phone"><img src="assets/shot-summary.webp" width="600" height="1305" loading="lazy" alt="The Summary screen for the last 7 days: two big tiles, sleep a day (night, naps, longest stretch) and feeds a day (night feeds, bottle, breastfeeding, left and right), then awake stretch and gap between feeds."></div>
+      <figcaption><b>Your week at a glance.</b>Sleep and feeds in two big tiles, with night and day told apart.</figcaption>
+    </figure></li>
+    <li><figure>
+      <div class="phone"><img src="assets/shot-history.webp" width="600" height="1305" loading="lazy" alt="The History screen: a list of today's feeds, sleeps, diapers and a bottle, with filters for feeds, sleep, diapers and medicine."></div>
+      <figcaption><b>Every feed, nap and diaper.</b>One tidy list, with filters for when you need just one thing.</figcaption>
+    </figure></li>
+  </ul>
+  <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+</section>
+
+<!-- 3. HANDS-FREE -->
+<section aria-labelledby="h-free">
+  <div class="wrap">
+    <h2 id="h-free">Don't even open the app</h2>
+    <p class="sub">Your hands are busy. Taterz gets that.</p>
+    <div class="duo">
+      <div class="big-card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div><h3>Lock screen widgets</h3><p>Log a feed, a nap or a diaper straight from your lock screen.</p></div>
+      </div>
+      <div class="big-card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <div><h3>Just ask Siri</h3><p>Hands full? Tell Siri what happened, in English or Hebrew.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LITTLE THINGS -->
+<section class="alt" aria-labelledby="h-more">
+  <div class="wrap">
+    <h2 id="h-more">And all the little things</h2>
+    <p class="sub">Because babies are small, but their to-do lists are not.</p>
+    <ul class="grid">
+      <li><h3>Tastings</h3><p>A checklist of first foods and allergens, with optional daily reminders.</p></li>
+      <li><h3>Medicines</h3><p>Log medicine right next to feeds and sleep.</p></li>
+      <li><h3>Bottles too</h3><p>Breast, bottle or both. It all goes in the same day.</p></li>
+      <li><h3>English and Hebrew</h3><p>Use Taterz in either language. Siri too.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. FINAL CTA -->
+<section class="final" aria-labelledby="h-final">
+  <div class="wrap">
+    <img class="m" src="mascot.svg" alt="" width="150" height="150">
+    <h2 id="h-final">Ready when your potato is</h2>
+    <p class="sub center" style="margin-inline:auto">Taterz is on the App Store now, for iPhone.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="store-btn" href="https://apps.apple.com/app/taterz/id6843720010">
+        <img src="icon.png" alt="" width="40" height="40">
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+      <div class="qr">
+        <img src="assets/qr-app-store.svg" alt="QR code linking to Taterz on the App Store" width="96" height="96">
+        <p><b>On your computer?</b>Point your iPhone camera here to get Taterz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ANDROID SIGN-UP -->
+<section id="android" aria-labelledby="h-android" style="padding-top:0">
+  <div class="wrap">
+    <div class="signup">
+      <span class="tag">Coming soon</span>
+      <h2 id="h-android">On Android? You're next.</h2>
+      <p>Taterz for Android is on its way. Leave your email and we'll tell you the day it lands, and when new features arrive.</p>
+      <div class="ml-embedded" data-form="aWFMov"></div>
+      <p class="consent">By signing up you agree to receive emails about Taterz. Unsubscribe any time with one click. We never share your address. See the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:taterzapp@gmail.com">taterzapp@gmail.com</a>
+    </nav>
+    <p class="tm">iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Android is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua)||/[?&]os=android/.test(location.search)) d.classList.add('is-android');
+  var head=document.querySelector('.site-head'), cta=document.getElementById('headCta'), hero=document.getElementById('heroCta');
+  if('IntersectionObserver' in window && hero){
+    new IntersectionObserver(function(e){
+      var visible=e[0].isIntersecting;
+      cta.classList.toggle('hidden',visible);
+      cta.setAttribute('aria-hidden',visible?'true':'false');
+      cta.tabIndex=visible?-1:0;
+      head.classList.toggle('scrolled',!visible);
+    }).observe(hero);
+  }
+})();
+</script>
 </body>
 </html>
