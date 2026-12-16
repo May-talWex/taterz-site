@@ -132,6 +132,18 @@ h1,.sub,.lede{text-wrap:balance}
 .grid h3{margin:0 0 .2rem;font-size:1.0625rem;color:var(--deep)}
 .grid p{margin:0;font-size:1rem}
 
+
+/* setup guides */
+.guides{display:grid;gap:2rem}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.25rem;display:grid;gap:1.25rem;justify-items:center}
+.guide video{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:18px;background:var(--frame);display:block;box-shadow:var(--shadow)}
+.guide h3{margin:0 0 .5rem;font-size:1.25rem}
+.guide ol{margin:0;padding-inline-start:1.25rem;font-size:1rem;line-height:1.5}
+.guide li{margin:.25rem 0}
+.guide .txt{width:100%}
+.guide-note{font-size:.9375rem;color:var(--mute);margin:1.5rem 0 0;max-width:44rem}
+@media (min-width:900px){.guides{grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start}}
+
 /* final CTA */
 .final{text-align:center}
 .final img.m{width:150px;margin:0 auto 1rem}
@@ -263,8 +275,62 @@ footer nav a{padding:.25rem 0}
   </div>
 </section>
 
+<!-- 3b. SET IT UP -->
+<section id="setup" class="alt" aria-labelledby="h-setup">
+  <div class="wrap">
+    <h2 id="h-setup">Set it up in a minute</h2>
+    <p class="sub">Three quick steps and Taterz is one tap or one sentence away. Watch the short videos or follow the steps.</p>
+    <div class="guides">
+      <article class="guide">
+        <video controls playsinline preload="none" poster="assets/guide-home-poster.jpg" aria-label="Video: add the Taterz widget to your Home Screen, 24 seconds">
+          <source src="assets/guide-home.mp4" type="video/mp4">
+        </video>
+        <div class="txt">
+          <h3>Home Screen widget</h3>
+          <ol>
+            <li>Press and hold an empty spot on your Home Screen.</li>
+            <li>Tap Edit, then Add Widget.</li>
+            <li>Search for &ldquo;Taterz&rdquo;.</li>
+            <li>Swipe to choose Feeding or Sleep, then tap Add Widget.</li>
+            <li>Tap &check; to finish.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="guide">
+        <video controls playsinline preload="none" poster="assets/guide-lock-poster.jpg" aria-label="Video: add the Taterz widget to your Lock Screen, 25 seconds">
+          <source src="assets/guide-lock.mp4" type="video/mp4">
+        </video>
+        <div class="txt">
+          <h3>Lock Screen widget</h3>
+          <ol>
+            <li>Press and hold your Lock Screen, then tap Customize.</li>
+            <li>Tap Add Widgets.</li>
+            <li>Scroll down to Taterz and choose Feeding or Sleep.</li>
+            <li>Tap the widget to add it, then tap Done.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="guide">
+        <video controls playsinline preload="none" poster="assets/guide-siri-poster.jpg" aria-label="Video: make a Siri shortcut for Taterz, 30 seconds">
+          <source src="assets/guide-siri.mp4" type="video/mp4">
+        </video>
+        <div class="txt">
+          <h3>Your own Siri phrase</h3>
+          <ol>
+            <li>Open the Shortcuts app and tap +.</li>
+            <li>Tap the name at the top, choose Rename and type what you will say, like &ldquo;Baby Woke Up&rdquo;.</li>
+            <li>Search for Taterz, choose Sleep, then tap &ldquo;woke up&rdquo;.</li>
+            <li>Say &ldquo;Hey Siri, Baby Woke Up&rdquo;.</li>
+          </ol>
+        </div>
+      </article>
+    </div>
+    <p class="guide-note">No setup needed for the basics: just say &ldquo;Hey Siri, fell asleep in Taterz&rdquo;. To use Siri from a locked iPhone, turn on Allow Siri When Locked in your iPhone settings.</p>
+  </div>
+</section>
+
 <!-- 4. LITTLE THINGS -->
-<section class="alt" aria-labelledby="h-more">
+<section aria-labelledby="h-more">
   <div class="wrap">
     <h2 id="h-more">And all the little things</h2>
     <p class="sub">Because babies are small, but their to-do lists are not.</p>
